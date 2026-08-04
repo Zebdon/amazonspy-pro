@@ -222,9 +222,9 @@ function Loader() {
 
 function LockedOverlay({ plan, onUpgrade }) {
   return (
-    <div style={{ position: "absolute", inset: 0, background: "rgba(8,11,20,0.88)", borderRadius: "inherit", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, zIndex: 10, backdropFilter: "blur(2px)" }}>
+    <div style={{ position: "absolute", inset: 0, background: "rgba(248,250,252,0.92)", borderRadius: "inherit", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, zIndex: 10, backdropFilter: "blur(3px)" }}>
       <span style={{ fontSize: 32 }}>🔒</span>
-      <p style={{ color: "#94a3b8", fontSize: 13, textAlign: "center", margin: 0 }}>Disponible en plan <strong style={{ color: "#f59e0b" }}>{plan}</strong></p>
+      <p style={{ color: "#475569", fontSize: 13, textAlign: "center", margin: 0 }}>Disponible en plan <strong style={{ color: "#f59e0b" }}>{plan}</strong></p>
       <button onClick={onUpgrade} style={{ background: "linear-gradient(135deg,#f59e0b,#ef4444)", border: "none", borderRadius: 8, padding: "8px 20px", color: "#fff", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>Mejorar plan</button>
     </div>
   );
@@ -235,21 +235,21 @@ function LockedOverlay({ plan, onUpgrade }) {
 function ProductModal({ p, cur, onClose, onUpgrade, isPro }) {
   if (!p) return null;
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.9)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, backdropFilter: "blur(6px)" }} onClick={onClose}>
-      <div style={{ background: "#0d1420", border: "1px solid #1e293b", borderRadius: 20, padding: 28, maxWidth: 780, width: "100%", maxHeight: "92vh", overflowY: "auto", boxShadow: "0 0 80px #f59e0b15" }} onClick={e => e.stopPropagation()}>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(15, 23, 42, 0.4)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, backdropFilter: "blur(4px)" }} onClick={onClose}>
+      <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 24, padding: 32, maxWidth: 800, width: "100%", maxHeight: "92vh", overflowY: "auto", boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }} onClick={e => e.stopPropagation()}>
         
         {/* Header */}
         <div style={{ display: "flex", gap: 16, marginBottom: 20, alignItems: "flex-start" }}>
           <ScoreRing score={p.score} size={54} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 10, color: "#f59e0b", fontWeight: 700, letterSpacing: 2, marginBottom: 4 }}>ASIN: {p.asin}</div>
-            <h2 style={{ color: "#f1f5f9", fontSize: 16, fontWeight: 800, margin: "0 0 8px", lineHeight: 1.4 }}>{p.title}</h2>
+            <h2 style={{ color: "#1e293b", fontSize: 16, fontWeight: 800, margin: "0 0 8px", lineHeight: 1.4 }}>{p.title}</h2>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               <Stars n={p.rating} />
               <span style={{ fontSize: 11, color: "#64748b" }}>({p.reviews.toLocaleString()} reseñas)</span>
               <TrendBadge v={p.trend} />
               <Pill label={p.competition} color={p.competition === "Baja" ? "#10b981" : p.competition === "Media" ? "#f59e0b" : "#ef4444"} />
-              <span style={{ fontSize: 11, color: "#94a3b8" }}>{p.opportunity}</span>
+              <span style={{ fontSize: 11, color: "#64748b" }}>{p.opportunity}</span>
             </div>
           </div>
         </div>
@@ -257,7 +257,7 @@ function ProductModal({ p, cur, onClose, onUpgrade, isPro }) {
         {/* Metrics */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginBottom: 20 }}>
           {[
-            { l: "Precio", v: `${cur}${p.price}`, c: "#f1f5f9" },
+            { l: "Precio", v: `${cur}${p.price}`, c: "#1e293b" },
             { l: "Ventas/mes", v: p.monthlySales.toLocaleString(), c: "#818cf8" },
             { l: "Revenue/mes", v: `${cur}${(p.revenue/1000).toFixed(1)}K`, c: "#f59e0b" },
             { l: "BSR", v: `#${p.bsr.toLocaleString()}`, c: "#ec4899" },
@@ -266,7 +266,7 @@ function ProductModal({ p, cur, onClose, onUpgrade, isPro }) {
             { l: "Profit/unid.", v: `${cur}${p.profitUnit}`, c: p.profitUnit > 0 ? "#10b981" : "#ef4444" },
             { l: "Margen neto", v: `${p.margin}%`, c: p.margin > 25 ? "#10b981" : p.margin > 15 ? "#f59e0b" : "#ef4444" },
           ].map((m, i) => (
-            <div key={i} style={{ background: "#111827", borderRadius: 10, padding: "12px 14px", border: `1px solid ${m.c}20` }}>
+            <div key={i} style={{ background: "#f8fafc", borderRadius: 10, padding: "12px 14px", border: `1px solid ${m.c}20` }}>
               <div style={{ fontSize: 10, color: "#64748b", marginBottom: 3 }}>{m.l}</div>
               <div style={{ fontSize: 16, fontWeight: 800, color: m.c }}>{m.v}</div>
             </div>
@@ -275,22 +275,22 @@ function ProductModal({ p, cur, onClose, onUpgrade, isPro }) {
 
         {/* Charts */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-          <div style={{ background: "#111827", borderRadius: 12, padding: 16 }}>
+          <div style={{ background: "#f8fafc", borderRadius: 12, padding: 16 }}>
             <div style={{ fontSize: 11, color: "#64748b", fontWeight: 600, marginBottom: 10 }}>📊 VENTAS MENSUALES</div>
             <BarMini data={p.monthlyData} key2="sales" color="#818cf8" />
           </div>
-          <div style={{ background: "#111827", borderRadius: 12, padding: 16 }}>
+          <div style={{ background: "#f8fafc", borderRadius: 12, padding: 16 }}>
             <div style={{ fontSize: 11, color: "#64748b", fontWeight: 600, marginBottom: 10 }}>💰 REVENUE MENSUAL</div>
             <BarMini data={p.monthlyData} key2="revenue" color="#f59e0b" />
           </div>
         </div>
 
         {/* Affiliate */}
-        <div style={{ background: isPro ? "#0f1f10" : "#111827", border: `1px solid ${isPro ? "#10b98130" : "#1e293b"}`, borderRadius: 12, padding: 16, position: "relative", overflow: "hidden" }}>
+        <div style={{ background: isPro ? "#f0fdf4" : "#f8fafc", border: `1px solid ${isPro ? "#10b98140" : "#e2e8f0"}`, borderRadius: 12, padding: 16, position: "relative", overflow: "hidden" }}>
           {!isPro && <LockedOverlay plan="Pro" onUpgrade={onUpgrade} />}
           <div style={{ fontSize: 11, color: "#64748b", fontWeight: 600, marginBottom: 8 }}>🔗 LINK DE AFILIADO AMAZON</div>
           <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-            <code style={{ fontSize: 11, color: "#10b981", background: "#0a1a0a", padding: "6px 10px", borderRadius: 6, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.affiliateUrl}</code>
+            <code style={{ fontSize: 11, color: "#10b981", background: "#f0fdf4", padding: "6px 10px", borderRadius: 6, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.affiliateUrl}</code>
             <div style={{ textAlign: "right" }}>
               <div style={{ fontSize: 11, color: "#64748b" }}>Comisión est.</div>
               <div style={{ fontSize: 16, fontWeight: 800, color: "#10b981" }}>{cur}{p.affiliateEst}/mes</div>
@@ -298,7 +298,7 @@ function ProductModal({ p, cur, onClose, onUpgrade, isPro }) {
           </div>
         </div>
 
-        <button onClick={onClose} style={{ marginTop: 16, width: "100%", background: "#1e293b", border: "none", borderRadius: 10, padding: "11px 0", color: "#94a3b8", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>Cerrar</button>
+        <button onClick={onClose} style={{ marginTop: 16, width: "100%", background: "#f1f5f9", border: "1px solid #e2e8f0", borderRadius: 10, padding: "11px 0", color: "#475569", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>Cerrar</button>
       </div>
     </div>
   );
@@ -308,16 +308,16 @@ function ProductModal({ p, cur, onClose, onUpgrade, isPro }) {
 
 function PricingModal({ onClose, currentPlan, onSelect }) {
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)", zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, backdropFilter: "blur(8px)" }} onClick={onClose}>
-      <div style={{ background: "#090e1a", border: "1px solid #1e293b", borderRadius: 24, padding: 32, maxWidth: 900, width: "100%", maxHeight: "92vh", overflowY: "auto" }} onClick={e => e.stopPropagation()}>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(15, 23, 42, 0.5)", zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16, backdropFilter: "blur(8px)" }} onClick={onClose}>
+      <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 32, padding: 40, maxWidth: 960, width: "100%", maxHeight: "92vh", overflowY: "auto", boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.3)" }} onClick={e => e.stopPropagation()}>
         <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <h2 style={{ color: "#f1f5f9", fontSize: 28, fontWeight: 900, margin: "0 0 8px", fontFamily: "'Syne', sans-serif" }}>Elige tu plan</h2>
+          <h2 style={{ color: "#1e293b", fontSize: 32, fontWeight: 900, margin: "0 0 8px", fontFamily: "'Syne', sans-serif" }}>Elige tu plan</h2>
           <p style={{ color: "#64748b", fontSize: 14, margin: 0 }}>Cancela cuando quieras · Prueba 14 días gratis en Starter y Pro</p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
           {PLANS.map(plan => (
             <div key={plan.id} style={{
-              background: "#0d1420", border: `2px solid ${plan.id === currentPlan ? plan.color : "#1e293b"}`,
+              background: "#ffffff", border: `2px solid ${plan.id === currentPlan ? plan.color : "#e2e8f0"}`,
               borderRadius: 16, padding: 20, position: "relative",
               boxShadow: plan.id === currentPlan ? `0 0 30px ${plan.glow}` : "none",
               transition: "all 0.2s",
@@ -326,19 +326,19 @@ function PricingModal({ onClose, currentPlan, onSelect }) {
                 <div style={{ position: "absolute", top: -11, left: "50%", transform: "translateX(-50%)", background: plan.color, color: "#fff", fontSize: 10, fontWeight: 800, padding: "3px 12px", borderRadius: 20 }}>{plan.badge}</div>
               )}
               <div style={{ fontSize: 13, fontWeight: 800, color: plan.color, marginBottom: 6 }}>{plan.name}</div>
-              <div style={{ fontSize: 28, fontWeight: 900, color: "#f1f5f9", marginBottom: 2, fontFamily: "'Syne', sans-serif" }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: "#1e293b", marginBottom: 2, fontFamily: "'Syne', sans-serif" }}>
                 {plan.price === 0 ? "Gratis" : `€${plan.price}`}
                 <span style={{ fontSize: 12, color: "#64748b", fontWeight: 400 }}>{plan.period}</span>
               </div>
-              <div style={{ height: 1, background: "#1e293b", margin: "14px 0" }} />
+              <div style={{ height: 1, background: "#e2e8f0", margin: "14px 0" }} />
               {plan.features.map((f, i) => (
-                <div key={i} style={{ fontSize: 11, color: "#94a3b8", marginBottom: 6, display: "flex", gap: 6 }}>
+                <div key={i} style={{ fontSize: 11, color: "#64748b", marginBottom: 6, display: "flex", gap: 6 }}>
                   <span style={{ color: plan.color }}>✓</span> {f}
                 </div>
               ))}
               <button onClick={() => { onSelect(plan.id); onClose(); }} style={{
-                marginTop: 16, width: "100%", background: plan.id === currentPlan ? "#1e293b" : `linear-gradient(135deg, ${plan.color}, ${plan.color}cc)`,
-                border: "none", borderRadius: 10, padding: "10px 0", color: plan.id === currentPlan ? "#64748b" : "#fff",
+                marginTop: 16, width: "100%", background: plan.id === currentPlan ? "#f1f5f9" : `linear-gradient(135deg, ${plan.color}, ${plan.color}cc)`,
+                border: plan.id === currentPlan ? "1px solid #e2e8f0" : "none", borderRadius: 10, padding: "10px 0", color: plan.id === currentPlan ? "#475569" : "#fff",
                 fontWeight: 700, fontSize: 12, cursor: "pointer",
               }}>{plan.id === currentPlan ? "Plan actual" : plan.cta}</button>
             </div>
@@ -463,15 +463,15 @@ Contexto actual del análisis: ${ctx}`,
   }));
 
   const S = {
-    app: { minHeight: "100vh", background: "#060a14", fontFamily: "'DM Sans', sans-serif", color: "#e2e8f0" },
-    nav: { background: "#070b17", borderBottom: "1px solid #0f172a", display: "flex", alignItems: "center", padding: "0 20px", gap: 4, position: "sticky", top: 0, zIndex: 100, height: 56 },
-    logo: { fontFamily: "'Syne', sans-serif", fontWeight: 900, fontSize: 19, color: "#f1f5f9", marginRight: 24, display: "flex", alignItems: "center", gap: 6, letterSpacing: -0.5 },
-    navBtn: (a) => ({ padding: "6px 14px", border: "none", background: a ? "#f59e0b15" : "none", color: a ? "#f59e0b" : "#64748b", fontWeight: a ? 700 : 500, fontSize: 13, cursor: "pointer", borderRadius: 8, transition: "all 0.15s", display: "flex", alignItems: "center", gap: 5 }),
-    card: { background: "#0d1420", border: "1px solid #0f172a", borderRadius: 14, padding: 20 },
-    input: { background: "#111827", border: "1px solid #1e293b", borderRadius: 9, padding: "9px 13px", color: "#f1f5f9", fontSize: 13, outline: "none", width: "100%", boxSizing: "border-box" },
-    select: { background: "#111827", border: "1px solid #1e293b", borderRadius: 9, padding: "9px 13px", color: "#f1f5f9", fontSize: 13, outline: "none", cursor: "pointer" },
-    btn: { background: "linear-gradient(135deg,#f59e0b,#ef4444)", border: "none", borderRadius: 9, padding: "10px 22px", color: "#fff", fontWeight: 700, fontSize: 13, cursor: "pointer", whiteSpace: "nowrap" },
-    main: { padding: "22px 20px", maxWidth: 1280, margin: "0 auto" },
+    app: { minHeight: "100vh", background: "#f8fafc", fontFamily: "'DM Sans', sans-serif", color: "#1e293b" },
+    nav: { background: "#ffffff", borderBottom: "1px solid #e2e8f0", display: "flex", alignItems: "center", padding: "0 24px", gap: 4, position: "sticky", top: 0, zIndex: 100, height: 64, boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.05)" },
+    logo: { fontFamily: "'Syne', sans-serif", fontWeight: 900, fontSize: 22, color: "#0f172a", marginRight: 32, display: "flex", alignItems: "center", gap: 8, letterSpacing: -0.5 },
+    navBtn: (a) => ({ padding: "8px 16px", border: "none", background: a ? "#f59e0b10" : "none", color: a ? "#f59e0b" : "#64748b", fontWeight: a ? 700 : 500, fontSize: 14, cursor: "pointer", borderRadius: 10, transition: "all 0.2s", display: "flex", alignItems: "center", gap: 6 }),
+    card: { background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 16, padding: 24, boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)" },
+    input: { background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, padding: "10px 14px", color: "#1e293b", fontSize: 14, outline: "none", width: "100%", boxSizing: "border-box", transition: "border-color 0.2s" },
+    select: { background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 10, padding: "10px 14px", color: "#1e293b", fontSize: 14, outline: "none", cursor: "pointer", transition: "border-color 0.2s" },
+    btn: { background: "linear-gradient(135deg,#f59e0b,#ef4444)", border: "none", borderRadius: 10, padding: "12px 24px", color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer", whiteSpace: "nowrap", boxShadow: "0 4px 6px -1px rgba(245, 158, 11, 0.2)" },
+    main: { padding: "32px 24px", maxWidth: 1280, margin: "0 auto" },
   };
 
   // ── HOME ──────────────────────────────────────────────────
@@ -480,23 +480,23 @@ Contexto actual del análisis: ${ctx}`,
     return (
       <div>
         {/* Hero */}
-        <div style={{ background: "linear-gradient(135deg, #0d1420 0%, #0f1a2e 50%, #0d1420 100%)", border: "1px solid #1e293b", borderRadius: 20, padding: "40px 36px", marginBottom: 24, position: "relative", overflow: "hidden" }}>
-          <div style={{ position: "absolute", top: -40, right: -40, width: 200, height: 200, borderRadius: "50%", background: "radial-gradient(circle, #f59e0b10 0%, transparent 70%)" }} />
-          <div style={{ position: "absolute", bottom: -30, left: -30, width: 150, height: 150, borderRadius: "50%", background: "radial-gradient(circle, #818cf810 0%, transparent 70%)" }} />
+        <div style={{ background: "linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)", border: "1px solid #e2e8f0", borderRadius: 24, padding: "60px 48px", marginBottom: 32, position: "relative", overflow: "hidden", boxShadow: "0 4px 20px -5px rgba(0,0,0,0.05)" }}>
+            <div style={{ position: "absolute", top: -40, right: -40, width: 240, height: 240, borderRadius: "50%", background: "radial-gradient(circle, #f59e0b08 0%, transparent 70%)" }} />
+          <div style={{ position: "absolute", bottom: -30, left: -30, width: 180, height: 180, borderRadius: "50%", background: "radial-gradient(circle, #818cf808 0%, transparent 70%)" }} />
           <div style={{ position: "relative", maxWidth: 600 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#f59e0b15", border: "1px solid #f59e0b30", borderRadius: 20, padding: "4px 12px", marginBottom: 16 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#f59e0b10", border: "1px solid #f59e0b20", borderRadius: 20, padding: "6px 16px", marginBottom: 20 }}>
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#f59e0b", animation: "pulse 2s infinite" }} />
               <span style={{ fontSize: 11, color: "#f59e0b", fontWeight: 700 }}>IA Actualizada · Datos en tiempo real</span>
             </div>
             <h1 style={{ fontSize: 34, fontWeight: 900, margin: "0 0 12px", lineHeight: 1.2, fontFamily: "'Syne', sans-serif" }}>
               Inteligencia Amazon<br /><span style={{ background: "linear-gradient(135deg,#f59e0b,#ef4444)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>para vendedores globales</span>
             </h1>
-            <p style={{ color: "#64748b", fontSize: 14, lineHeight: 1.7, marginBottom: 24, margin: "0 0 24px" }}>
+            <p style={{ color: "#475569", fontSize: 16, lineHeight: 1.7, marginBottom: 32, margin: "0 0 32px" }}>
               Analiza productos, keywords, competidores y oportunidades en todos los marketplaces de Amazon. Potenciado por IA avanzada.
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <button style={S.btn} onClick={() => setActiveTab("tools")}>🚀 Explorar herramientas</button>
-              <button onClick={() => setShowPricing(true)} style={{ background: "transparent", border: "1px solid #1e293b", borderRadius: 9, padding: "10px 20px", color: "#94a3b8", fontWeight: 600, fontSize: 13, cursor: "pointer" }}>Ver planes</button>
+              <button onClick={() => setShowPricing(true)} style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "12px 24px", color: "#64748b", fontWeight: 600, fontSize: 14, cursor: "pointer", transition: "all 0.2s" }}>Ver planes</button>
             </div>
           </div>
         </div>
@@ -518,7 +518,7 @@ Contexto actual del análisis: ${ctx}`,
         </div>
 
         {/* Plan status */}
-        <div style={{ ...S.card, display: "flex", alignItems: "center", gap: 16, marginBottom: 24, background: `linear-gradient(135deg, #0d1420, ${currentPlanData.color}08)`, borderColor: currentPlanData.color + "30" }}>
+        <div style={{ ...S.card, display: "flex", alignItems: "center", gap: 16, marginBottom: 32, background: `linear-gradient(135deg, #ffffff, ${currentPlanData.color}05)`, borderColor: currentPlanData.color + "20" }}>
           <div style={{ width: 44, height: 44, borderRadius: "50%", background: currentPlanData.color + "20", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
             {plan === "free" ? "🆓" : plan === "starter" ? "⭐" : plan === "pro" ? "🔥" : "🏢"}
           </div>
@@ -547,11 +547,11 @@ Contexto actual del análisis: ${ctx}`,
                 padding: 16,
               }}
                 onMouseEnter={e => !locked && (e.currentTarget.style.borderColor = "#f59e0b40")}
-                onMouseLeave={e => e.currentTarget.style.borderColor = "#0f172a"}
+                onMouseLeave={e => e.currentTarget.style.borderColor = "#1e293b"}
                 onClick={() => { if (locked) setShowPricing(true); else { setActiveTool(tool.id); setActiveTab("tools"); } }}
               >
                 <div style={{ fontSize: 22, marginBottom: 6 }}>{tool.icon}</div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#e2e8f0", marginBottom: 3 }}>{tool.label}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#1e293b", marginBottom: 3 }}>{tool.label}</div>
                 <div style={{ fontSize: 10, color: "#475569" }}>{locked ? "🔒 Pro" : tool.free ? "✓ Gratis" : "⭐ Starter+"}</div>
               </div>
             );
@@ -595,7 +595,7 @@ Contexto actual del análisis: ${ctx}`,
           {!activeTool && (
             <div style={{ ...S.card, textAlign: "center", padding: "60px 0" }}>
               <div style={{ fontSize: 48, marginBottom: 12 }}>🧰</div>
-              <div style={{ color: "#94a3b8", fontSize: 14 }}>Selecciona una herramienta del panel izquierdo</div>
+              <div style={{ color: "#64748b", fontSize: 14 }}>Selecciona una herramienta del panel izquierdo</div>
             </div>
           )}
 
@@ -620,7 +620,7 @@ Contexto actual del análisis: ${ctx}`,
               {loading ? <Loader /> : !marketData ? (
                 <div style={{ ...S.card, textAlign: "center", padding: "60px 0" }}>
                   <div style={{ fontSize: 48, marginBottom: 12 }}>🔭</div>
-                  <div style={{ color: "#94a3b8", fontSize: 14, marginBottom: 16 }}>Selecciona marketplace y categoría, luego pulsa Analizar</div>
+                  <div style={{ color: "#64748b", fontSize: 14, marginBottom: 16 }}>Selecciona marketplace y categoría, luego pulsa Analizar</div>
                   <button style={S.btn} onClick={runAnalysis}>Comenzar análisis</button>
                 </div>
               ) : (
@@ -668,22 +668,22 @@ Contexto actual del análisis: ${ctx}`,
                         transition: "border-color 0.15s", padding: "14px 18px"
                       }}
                         onMouseEnter={e => e.currentTarget.style.borderColor = "#f59e0b40"}
-                        onMouseLeave={e => e.currentTarget.style.borderColor = "#0f172a"}
+                        onMouseLeave={e => e.currentTarget.style.borderColor = "#1e293b"}
                         onClick={() => setSelectedProduct(p)}
                       >
                         <ScoreRing score={p.score} size={44} />
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: "#f1f5f9", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: 4 }}>{p.title}</div>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: "#1e293b", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginBottom: 4 }}>{p.title}</div>
                           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                             <Stars n={p.rating} />
                             <span style={{ fontSize: 10, color: "#475569" }}>({p.reviews.toLocaleString()})</span>
                             <Pill label={p.competition} color={p.competition === "Baja" ? "#10b981" : p.competition === "Media" ? "#f59e0b" : "#ef4444"} />
-                            <span style={{ fontSize: 11, color: "#94a3b8" }}>{p.opportunity}</span>
+                            <span style={{ fontSize: 11, color: "#64748b" }}>{p.opportunity}</span>
                           </div>
                         </div>
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 72px)", gap: 8, textAlign: "center" }}>
                           {[
-                            { l: "Precio", v: `${marketplace.currency}${p.price}`, c: "#f1f5f9" },
+                            { l: "Precio", v: `${marketplace.currency}${p.price}`, c: "#0f172a" },
                             { l: "Ventas/mes", v: p.monthlySales.toLocaleString(), c: "#818cf8" },
                             { l: "Revenue", v: `${marketplace.currency}${(p.revenue/1000).toFixed(1)}K`, c: "#f59e0b" },
                             { l: "Margen", v: `${p.margin}%`, c: p.margin > 25 ? "#10b981" : p.margin > 15 ? "#f59e0b" : "#ef4444" },
@@ -716,7 +716,7 @@ Contexto actual del análisis: ${ctx}`,
                   {MARKETPLACES.slice(0, planLimits.marketplaces).map(m => <option key={m.id} value={m.id}>{m.flag} {m.name}</option>)}
                 </select>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "2fr 90px 70px 90px 90px 1fr", gap: 10, padding: "8px 0", borderBottom: "1px solid #0f172a", marginBottom: 8 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "2fr 90px 70px 90px 90px 1fr", gap: 10, padding: "8px 0", borderBottom: "1px solid #e2e8f0", marginBottom: 8 }}>
                 {["KEYWORD","VOLUMEN","CPC","COMP.","TENDENCIA","OPORTUNIDAD"].map(h => (
                   <div key={h} style={{ fontSize: 10, color: "#475569", fontWeight: 700, letterSpacing: 1 }}>{h}</div>
                 ))}
@@ -724,15 +724,15 @@ Contexto actual del análisis: ${ctx}`,
               {keywords.sort((a, b) => b.vol - a.vol).map((k, i) => (
                 <div key={i} style={{
                   display: "grid", gridTemplateColumns: "2fr 90px 70px 90px 90px 1fr",
-                  gap: 10, padding: "12px 0", borderBottom: "1px solid #0a0f1a", alignItems: "center"
+                  gap: 10, padding: "12px 0", borderBottom: "1px solid #f1f5f9", alignItems: "center"
                 }}>
-                  <span style={{ fontWeight: 600, color: "#e2e8f0", fontSize: 13 }}>🔍 {k.kw}</span>
+                  <span style={{ fontWeight: 600, color: "#1e293b", fontSize: 13 }}>🔍 {k.kw}</span>
                   <span style={{ fontWeight: 700, color: "#818cf8", fontSize: 13 }}>{k.vol.toLocaleString()}</span>
                   <span style={{ color: "#f59e0b", fontSize: 13 }}>{marketplace.currency}{k.cpc}</span>
                   <Pill label={k.comp} color={k.comp === "Baja" ? "#10b981" : k.comp === "Media" ? "#f59e0b" : "#ef4444"} />
                   <TrendBadge v={k.trend} />
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <div style={{ flex: 1, height: 5, background: "#0f172a", borderRadius: 3 }}>
+                    <div style={{ flex: 1, height: 5, background: "#1e293b", borderRadius: 3 }}>
                       <div style={{ width: `${k.opp}%`, height: "100%", background: k.opp > 70 ? "#10b981" : k.opp > 50 ? "#f59e0b" : "#ef4444", borderRadius: 3 }} />
                     </div>
                     <span style={{ fontSize: 11, color: "#64748b", minWidth: 28 }}>{k.opp}</span>
@@ -757,7 +757,7 @@ Contexto actual del análisis: ${ctx}`,
                   <div key={f.k} style={{ marginBottom: 14 }}>
                     <label style={{ fontSize: 12, color: "#64748b", display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
                       <span>{f.l}</span>
-                      <strong style={{ color: "#f1f5f9" }}>{f.k === "units" ? calc[f.k] : `${marketplace.currency}${calc[f.k]}`}</strong>
+                      <strong style={{ color: "#1e293b" }}>{f.k === "units" ? calc[f.k] : `${marketplace.currency}${calc[f.k]}`}</strong>
                     </label>
                     <input type="range" min={f.min} max={f.max} step={f.k === "units" ? 10 : 0.5}
                       value={calc[f.k]} onChange={e => setCalc(p => ({ ...p, [f.k]: +e.target.value }))}
@@ -782,7 +782,7 @@ Contexto actual del análisis: ${ctx}`,
                 ))}
                 <div style={{
                   ...S.card, textAlign: "center", padding: 18,
-                  background: calcProfit > 5 && calcMargin > 20 ? "#0a1f0a" : calcProfit > 0 ? "#1a1500" : "#1f0a0a",
+                  background: calcProfit > 5 && calcMargin > 20 ? "#f0fdf4" : calcProfit > 0 ? "#fffbeb" : "#fef2f2",
                   border: `1px solid ${calcProfit > 5 && calcMargin > 20 ? "#10b98130" : calcProfit > 0 ? "#f59e0b30" : "#ef444430"}`
                 }}>
                   <div style={{ fontSize: 20, marginBottom: 6 }}>{calcProfit > 5 && calcMargin > 20 ? "🟢" : calcProfit > 0 ? "🟡" : "🔴"}</div>
@@ -802,7 +802,7 @@ Contexto actual del análisis: ${ctx}`,
             <div style={{ position: "relative" }}>
               {!isPro && <div style={{ ...S.card, position: "absolute", inset: 0, zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, backdropFilter: "blur(4px)", borderRadius: 14 }}>
                 <span style={{ fontSize: 40 }}>🔒</span>
-                <h3 style={{ color: "#f1f5f9", margin: 0 }}>Disponible en Plan Pro</h3>
+                <h3 style={{ color: "#1e293b", margin: 0 }}>Disponible en Plan Pro</h3>
                 <p style={{ color: "#64748b", fontSize: 13, textAlign: "center", margin: 0 }}>Gestiona todos tus links de afiliado Amazon, trackea clicks, conversiones y comisiones en todos los marketplaces.</p>
                 <button onClick={() => setShowPricing(true)} style={S.btn}>Mejorar a Pro — €79/mes</button>
               </div>}
@@ -824,7 +824,7 @@ Contexto actual del análisis: ${ctx}`,
                 {affiliates.map((a, i) => (
                   <div key={i} style={{ ...S.card, marginBottom: 8, display: "flex", gap: 16, alignItems: "center", padding: "14px 18px" }}>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 700, color: "#f1f5f9", fontSize: 13 }}>{a.product}</div>
+                      <div style={{ fontWeight: 700, color: "#1e293b", fontSize: 13 }}>{a.product}</div>
                       <div style={{ fontSize: 11, color: "#475569" }}>ASIN: {a.asin} · {a.marketplace}</div>
                     </div>
                     <div style={{ textAlign: "center" }}><div style={{ fontSize: 14, fontWeight: 700, color: "#818cf8" }}>{a.clicks}</div><div style={{ fontSize: 10, color: "#475569" }}>clicks</div></div>
@@ -846,7 +846,7 @@ Contexto actual del análisis: ${ctx}`,
           {["competitor-spy","trend-tracker","price-alerts","profit-dashboard"].includes(activeTool) && (
             <div style={{ ...S.card, textAlign: "center", padding: "60px 24px" }}>
               <div style={{ fontSize: 48, marginBottom: 12 }}>🔒</div>
-              <h3 style={{ color: "#f1f5f9", marginBottom: 8 }}>{TOOLS.find(t => t.id === activeTool)?.label}</h3>
+              <h3 style={{ color: "#1e293b", marginBottom: 8 }}>{TOOLS.find(t => t.id === activeTool)?.label}</h3>
               <p style={{ color: "#64748b", fontSize: 13, maxWidth: 400, margin: "0 auto 20px" }}>{TOOLS.find(t => t.id === activeTool)?.desc}</p>
               <button onClick={() => setShowPricing(true)} style={S.btn}>Desbloquear con Pro — €79/mes</button>
             </div>
@@ -871,15 +871,15 @@ Contexto actual del análisis: ${ctx}`,
               <div key={i} style={{
                 alignSelf: m.role === "user" ? "flex-end" : "flex-start",
                 maxWidth: "82%",
-                background: m.role === "user" ? "linear-gradient(135deg,#f59e0b20,#ef444420)" : "#111827",
+                background: m.role === "user" ? "linear-gradient(135deg,#f59e0b20,#ef444420)" : "#f8fafc",
                 border: `1px solid ${m.role === "user" ? "#f59e0b30" : "#1e293b"}`,
                 borderRadius: m.role === "user" ? "16px 4px 16px 16px" : "4px 16px 16px 16px",
-                padding: "12px 16px", fontSize: 13, lineHeight: 1.65, color: "#e2e8f0",
+                padding: "12px 16px", fontSize: 13, lineHeight: 1.65, color: "#1e293b",
                 whiteSpace: "pre-wrap"
               }}>{m.content}</div>
             ))}
             {aiLoading && (
-              <div style={{ alignSelf: "flex-start", background: "#111827", border: "1px solid #1e293b", borderRadius: "4px 16px 16px 16px", padding: "12px 16px" }}>
+              <div style={{ alignSelf: "flex-start", background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "4px 16px 16px 16px", padding: "12px 16px" }}>
                 <span style={{ color: "#f59e0b" }}>⏳ Analizando...</span>
               </div>
             )}
@@ -906,11 +906,11 @@ Contexto actual del análisis: ${ctx}`,
             "¿Cuánto tiempo tarda en ser rentable un producto en Amazon?",
           ].map((q, i) => (
             <button key={i} style={{
-              ...S.card, textAlign: "left", cursor: "pointer", fontSize: 12, color: "#94a3b8", padding: "10px 14px",
-              transition: "all 0.12s", border: "1px solid #0f172a"
+              ...S.card, textAlign: "left", cursor: "pointer", fontSize: 12, color: "#64748b", padding: "10px 14px",
+              transition: "all 0.12s", border: "1px solid #e2e8f0"
             }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = "#f59e0b30"; e.currentTarget.style.color = "#f1f5f9"; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = "#0f172a"; e.currentTarget.style.color = "#94a3b8"; }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = "#f59e0b30"; e.currentTarget.style.color = "#0f172a"; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = "#1e293b"; e.currentTarget.style.color = "#94a3b8"; }}
               onClick={() => setAiInput(q)}
             >{q}</button>
           ))}
@@ -944,7 +944,7 @@ Contexto actual del análisis: ${ctx}`,
             </div>
           </div>
           {/* Plan */}
-          <div style={{ ...S.card, background: `linear-gradient(135deg, #0d1420, ${currentPlanData.color}12)`, border: `1px solid ${currentPlanData.color}25` }}>
+          <div style={{ ...S.card, background: `linear-gradient(135deg, #ffffff, ${currentPlanData.color}12)`, border: `1px solid ${currentPlanData.color}25` }}>
             <div style={{ fontSize: 12, color: "#475569", fontWeight: 700, letterSpacing: 1.5, marginBottom: 12 }}>📋 TU PLAN</div>
             <div style={{ fontSize: 22, fontWeight: 900, color: currentPlanData.color, fontFamily: "'Syne', sans-serif", marginBottom: 4 }}>{currentPlanData.name}</div>
             <div style={{ fontSize: 12, color: "#64748b", marginBottom: 16 }}>
@@ -963,11 +963,11 @@ Contexto actual del análisis: ${ctx}`,
               <div key={m.id} style={{
                 ...S.card, display: "flex", alignItems: "center", gap: 10, padding: "12px 14px",
                 opacity: locked ? 0.5 : 1, cursor: locked ? "default" : "pointer",
-                border: marketplace.id === m.id ? "1px solid #f59e0b40" : "1px solid #0f172a",
+                border: marketplace.id === m.id ? "2px solid #f59e0b" : "1px solid #e2e8f0",
               }} onClick={() => !locked && setMarketplace(m)}>
                 <span style={{ fontSize: 20 }}>{m.flag}</span>
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#f1f5f9" }}>{m.name}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#1e293b" }}>{m.name}</div>
                   <div style={{ fontSize: 10, color: "#475569" }}>{locked ? "🔒 Mejorar plan" : m.currency}</div>
                 </div>
               </div>
@@ -986,7 +986,7 @@ Contexto actual del análisis: ${ctx}`,
                     <ScoreRing score={p.score} size={36} />
                     <TrendBadge v={p.trend} />
                   </div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: "#f1f5f9", marginBottom: 6, lineHeight: 1.3 }}>{p.title}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#1e293b", marginBottom: 6, lineHeight: 1.3 }}>{p.title}</div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span style={{ fontSize: 13, fontWeight: 800, color: "#f59e0b" }}>{marketplace.currency}{(p.revenue/1000).toFixed(1)}K</span>
                     <span style={{ fontSize: 13, fontWeight: 800, color: p.margin > 20 ? "#10b981" : "#f59e0b" }}>{p.margin}%</span>
@@ -1086,7 +1086,7 @@ Genera el listing en español para ${marketplace.name}.`,
       {!isPro && (
         <div style={{ position: "absolute", inset: 0, zIndex: 10, background: "rgba(6,10,20,0.92)", borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, backdropFilter: "blur(4px)" }}>
           <span style={{ fontSize: 40 }}>✍️</span>
-          <h3 style={{ color: "#f1f5f9", margin: 0 }}>Listing Builder IA</h3>
+          <h3 style={{ color: "#1e293b", margin: 0 }}>Listing Builder IA</h3>
           <p style={{ color: "#64748b", fontSize: 13, textAlign: "center", maxWidth: 360, margin: 0 }}>Genera títulos, bullets y descripciones optimizados para Amazon SEO con IA en segundos.</p>
           <button onClick={() => setShowPricing(true)} style={{ background: "linear-gradient(135deg,#f59e0b,#ef4444)", border: "none", borderRadius: 9, padding: "10px 22px", color: "#fff", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>Desbloquear con Pro</button>
         </div>
@@ -1111,9 +1111,9 @@ Genera el listing en español para ${marketplace.name}.`,
               { l: "📝 DESCRIPCIÓN", v: listing.description, c: "#818cf8" },
               { l: "🔑 KEYWORDS BACKEND", v: listing.keywords, c: "#64748b" },
             ].map((f, i) => (
-              <div key={i} style={{ background: "#111827", borderRadius: 10, padding: 14, border: `1px solid ${f.c}15` }}>
+              <div key={i} style={{ background: "#f8fafc", borderRadius: 10, padding: 14, border: `1px solid ${f.c}15` }}>
                 <div style={{ fontSize: 10, color: f.c, fontWeight: 700, letterSpacing: 1, marginBottom: 6 }}>{f.l}</div>
-                <div style={{ fontSize: 13, color: "#e2e8f0", lineHeight: 1.6 }}>{f.v}</div>
+                <div style={{ fontSize: 13, color: "#1e293b", lineHeight: 1.6 }}>{f.v}</div>
               </div>
             ))}
           </div>
@@ -1154,17 +1154,17 @@ function KdpSpy({ S, marketplace }) {
           </div>
         ))}
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "2fr 80px 90px 70px 80px 80px", gap: 10, padding: "6px 0", borderBottom: "1px solid #0f172a", marginBottom: 8 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "2fr 80px 90px 70px 80px 80px", gap: 10, padding: "6px 0", borderBottom: "1px solid #e2e8f0", marginBottom: 8 }}>
         {["NICHO","BSR","REVENUE/MES","PRECIO","COMP.","TENDENCIA"].map(h => (
           <div key={h} style={{ fontSize: 10, color: "#475569", fontWeight: 700, letterSpacing: 1 }}>{h}</div>
         ))}
       </div>
       {niches.map((n, i) => (
-        <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 80px 90px 70px 80px 80px", gap: 10, padding: "12px 0", borderBottom: "1px solid #0a0f1a", alignItems: "center" }}>
-          <span style={{ fontWeight: 600, color: "#e2e8f0", fontSize: 13 }}>📖 {n.name}</span>
+        <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 80px 90px 70px 80px 80px", gap: 10, padding: "12px 0", borderBottom: "1px solid #f1f5f9", alignItems: "center" }}>
+          <span style={{ fontWeight: 600, color: "#1e293b", fontSize: 13 }}>📖 {n.name}</span>
           <span style={{ color: "#818cf8", fontWeight: 700 }}>#{n.bsr.toLocaleString()}</span>
           <span style={{ color: "#f59e0b", fontWeight: 700 }}>{marketplace.currency}{n.revenue.toLocaleString()}</span>
-          <span style={{ color: "#f1f5f9" }}>{marketplace.currency}{n.price}</span>
+          <span style={{ color: "#1e293b" }}>{marketplace.currency}{n.price}</span>
           <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 20, background: n.competition === "Baja" ? "#10b98120" : n.competition === "Media" ? "#f59e0b20" : "#ef444420", color: n.competition === "Baja" ? "#10b981" : n.competition === "Media" ? "#f59e0b" : "#ef4444" }}>{n.competition}</span>
           <span style={{ fontSize: 11, fontWeight: 700, color: n.trend >= 0 ? "#10b981" : "#ef4444" }}>{n.trend >= 0 ? "▲" : "▼"}{Math.abs(n.trend)}%</span>
         </div>
